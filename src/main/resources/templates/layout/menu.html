@@ -1,0 +1,25 @@
+<div class="sidebar"
+     th:fragment="menu(activo)"
+     th:with="rol=${session.usuarioSesion != null ? session.usuarioSesion.rol : ''},
+              esAdmin=${#strings.equalsIgnoreCase(session.usuarioSesion != null ? session.usuarioSesion.rol : '', 'ADMINISTRADOR') or #strings.equalsIgnoreCase(session.usuarioSesion != null ? session.usuarioSesion.rol : '', 'ADMIN')},
+              esVendedor=${#strings.equalsIgnoreCase(session.usuarioSesion != null ? session.usuarioSesion.rol : '', 'VENDEDOR')},
+              esAlmacen=${#strings.equalsIgnoreCase(session.usuarioSesion != null ? session.usuarioSesion.rol : '', 'ALMACEN')}"
+     xmlns:th="http://www.thymeleaf.org">
+    <a th:href="@{/}" class="sidebar-brand">
+        <h3>La Tía Maya</h3>
+        <span>Volver a la página principal</span>
+    </a>
+    <p class="text-secondary text-white-50">Sistema Delivery</p>
+    <p class="role-pill" th:text="${rol}"></p>
+    <hr>
+    <a th:href="@{/admin/dashboard}" th:classappend="${activo == 'dashboard'} ? 'active'">Dashboard</a>
+    <a th:if="${esAdmin or esAlmacen}" th:href="@{/admin/categorias}" th:classappend="${activo == 'categorias'} ? 'active'">Categorías</a>
+    <a th:if="${esAdmin or esAlmacen}" th:href="@{/admin/productos}" th:classappend="${activo == 'productos'} ? 'active'">Productos</a>
+    <a th:if="${esAdmin or esAlmacen}" th:href="@{/admin/menu}" th:classappend="${activo == 'menu'} ? 'active'">Menú del día</a>
+    <a th:if="${esAdmin or esVendedor}" th:href="@{/admin/clientes}" th:classappend="${activo == 'clientes'} ? 'active'">Clientes</a>
+    <a th:if="${esAdmin or esVendedor}" th:href="@{/admin/pedidos}" th:classappend="${activo == 'pedidos'} ? 'active'">Pedidos</a>
+    <a th:href="@{/admin/consultas}" th:classappend="${activo == 'consultas'} ? 'active'">Consultas</a>
+    <a th:href="@{/admin/reportes}" th:classappend="${activo == 'reportes'} ? 'active'">Reportes</a>
+    <a th:href="@{/}" class="sidebar-main-link">Página principal</a>
+    <a th:href="@{/logout}">Cerrar sesión</a>
+</div>

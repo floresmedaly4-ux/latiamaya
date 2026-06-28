@@ -1,0 +1,217 @@
+body {
+    background: #f6f3ed;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #25221d;
+}
+
+.sidebar {
+    background: #1f2937;
+    color: #fff;
+    min-height: 100vh;
+    width: 250px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 24px 18px;
+}
+
+.sidebar h3 {
+    color: #ffc107;
+    margin-bottom: 4px;
+}
+
+.sidebar-brand {
+    color: #fff;
+    display: block;
+    text-decoration: none;
+    padding: 0 0 8px;
+}
+
+.sidebar-brand:hover h3 {
+    color: #ffd65a;
+}
+
+.sidebar-brand span {
+    color: rgba(255, 255, 255, .64);
+    font-size: .86rem;
+}
+
+.role-pill {
+    background: rgba(255, 193, 7, .16);
+    border: 1px solid rgba(255, 193, 7, .34);
+    border-radius: 999px;
+    color: #ffd65a;
+    display: inline-block;
+    font-size: .78rem;
+    font-weight: 700;
+    margin: 4px 0 8px;
+    padding: 4px 10px;
+    text-transform: uppercase;
+}
+
+.sidebar a {
+    color: #fff;
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 4px 0;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #374151;
+}
+
+.sidebar-main-link {
+    background: rgba(255, 255, 255, .08);
+    margin-top: 16px !important;
+}
+
+.content {
+    margin-left: 250px;
+    padding: 28px;
+}
+
+.panel {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
+    padding: 22px;
+    margin-bottom: 22px;
+}
+
+.stat {
+    border: 0;
+    border-radius: 14px;
+    color: #fff;
+}
+
+.bg-orange { background: linear-gradient(135deg, #ff9a00, #ff6b00); }
+.bg-green { background: linear-gradient(135deg, #28a745, #198754); }
+.bg-blue { background: linear-gradient(135deg, #0d6efd, #0dcaf0); }
+.bg-red { background: linear-gradient(135deg, #dc3545, #ff6b6b); }
+
+.public-shell {
+    background:
+        linear-gradient(110deg, rgba(27, 26, 22, .82), rgba(27, 26, 22, .36)),
+        url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1600&q=80") center/cover;
+    min-height: 86vh;
+    color: #fff;
+}
+
+.public-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 6vw;
+}
+
+.brand-mark {
+    font-weight: 800;
+    font-size: 1.45rem;
+    color: #ffd166;
+}
+
+.hero-copy {
+    max-width: 720px;
+    padding: 10vh 6vw 14vh;
+}
+
+.hero-copy h1 {
+    font-size: clamp(2.4rem, 6vw, 5.4rem);
+    line-height: .95;
+    font-weight: 900;
+}
+
+.hero-copy p {
+    font-size: 1.15rem;
+    max-width: 600px;
+}
+
+.public-section {
+    padding: 56px 6vw;
+}
+
+.dish-card {
+    background: #fff;
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 14px 35px rgba(56, 45, 32, .12);
+    overflow: hidden;
+    height: 100%;
+}
+
+.dish-image {
+    height: 190px;
+    width: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.dish-body {
+    padding: 18px;
+}
+
+.dish-price {
+    color: #8d2f16;
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.admin-thumb {
+    width: 70px;
+    height: 52px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.menu-option-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.dish-card .dish-top {
+    background: linear-gradient(135deg, #8d2f16, #e0a328);
+    color: #fff;
+    padding: 18px;
+}
+
+.menu-choice {
+    border: 1px solid #eadfcd;
+    border-radius: 14px;
+    padding: 14px;
+    background: #fffaf1;
+}
+
+.menu-choice.active {
+    border-color: #d99721;
+    box-shadow: 0 0 0 3px rgba(217, 151, 33, .15);
+}
+
+.order-panel {
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 14px 35px rgba(56, 45, 32, .14);
+    padding: 26px;
+}
+
+.ticket {
+    max-width: 520px;
+    background: #fff;
+    margin: 48px auto;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .12);
+}
+
+@media print {
+    .sidebar, .no-print, .public-nav { display: none; }
+    .content { margin: 0; padding: 0; }
+    .panel { box-shadow: none; }
+    .ticket { box-shadow: none; margin: 0; }
+}

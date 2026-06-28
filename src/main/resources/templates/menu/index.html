@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Menú del día</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/app.css}" rel="stylesheet">
+</head>
+<body>
+<div th:replace="~{layout/menu :: menu('menu')}"></div>
+<main class="content">
+    <section class="panel">
+        <h2>Menú del día</h2>
+        <p class="text-secondary mb-4">Administra las opciones que verá el cliente al pedir menú.</p>
+        <form class="row g-3" th:action="@{/admin/menu/guardar}" th:object="${opcion}" method="post">
+            <input type="hidden" th:field="*{idOpcion}">
+            <div class="col-md-3">
+                <label class="form-label">Tipo</label>
+                <select class="form-select" th:field="*{tipo}" required>
+                    <option value="ENTRADA">Entrada</option>
+                    <option value="SEGUNDO">Segundo</option>
+                    <option value="BEBIDA">Bebida</option>
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Nombre de la opción</label>
+                <input class="form-control" th:field="*{nombre}" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Estado</label>
+                <select class="form-select" th:field="*{estado}">
+                    <option th:value="true">Activo</option>
+                    <option th:value="false">Inactivo</option>
+                </select>
+            </div>
+            <div class="col-md-1 d-flex align-items-end">
+                <button class="btn btn-warning w-100">Guardar</button>
+            </div>
+        </form>
+    </section>
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <section class="panel">
+                <h4>Entradas</h4>
+                <div class="menu-option-row" th:each="item : ${entradas}">
+                    <span th:text="${item.nombre}"></span>
+                    <span>
+                        <a th:href="@{/admin/menu/editar/{id}(id=${item.idOpcion})}" class="btn btn-sm btn-outline-warning">Editar</a>
+                        <a th:href="@{/admin/menu/desactivar/{id}(id=${item.idOpcion})}" class="btn btn-sm btn-outline-danger">Quitar</a>
+                    </span>
+                </div>
+            </section>
+        </div>
+        <div class="col-md-4">
+            <section class="panel">
+                <h4>Segundos</h4>
+                <div class="menu-option-row" th:each="item : ${segundos}">
+                    <span th:text="${item.nombre}"></span>
+                    <span>
+                        <a th:href="@{/admin/menu/editar/{id}(id=${item.idOpcion})}" class="btn btn-sm btn-outline-warning">Editar</a>
+                        <a th:href="@{/admin/menu/desactivar/{id}(id=${item.idOpcion})}" class="btn btn-sm btn-outline-danger">Quitar</a>
+                    </span>
+                </div>
+            </section>
+        </div>
+        <div class="col-md-4">
+            <section class="panel">
+                <h4>Bebidas</h4>
+                <div class="menu-option-row" th:each="item : ${bebidas}">
+                    <span th:text="${item.nombre}"></span>
+                    <span>
+                        <a th:href="@{/admin/menu/editar/{id}(id=${item.idOpcion})}" class="btn btn-sm btn-outline-warning">Editar</a>
+                        <a th:href="@{/admin/menu/desactivar/{id}(id=${item.idOpcion})}" class="btn btn-sm btn-outline-danger">Quitar</a>
+                    </span>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+</body>
+</html>
